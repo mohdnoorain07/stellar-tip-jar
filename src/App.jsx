@@ -76,12 +76,9 @@ function App() {
     setStatus(initialStatus);
 
     try {
-      if (!isFreighterInstalled) {
-        throw new Error('Freighter is not installed. Install it, then refresh this page.');
-      }
-
       // Freighter returns the public key after the user approves this website.
       const address = await requestWalletAccess();
+      setIsFreighterInstalled(true);
       setPublicKey(address);
       await refreshBalance(address);
     } catch (error) {

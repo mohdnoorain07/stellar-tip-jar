@@ -14,7 +14,7 @@ function BalanceCard({ publicKey, balance, error, isLoading, onRefresh }) {
           aria-label="Refresh balance"
           title="Refresh balance"
         >
-          ↻
+          &#8635;
         </button>
       </div>
 

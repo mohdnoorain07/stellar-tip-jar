@@ -38,7 +38,7 @@ function WalletCard({
           className="primary-button"
           type="button"
           onClick={onConnect}
-          disabled={!isInstalled || isConnecting}
+          disabled={isConnecting}
         >
           {isConnecting ? 'Connecting...' : publicKey ? 'Reconnect' : 'Connect Freighter'}
         </button>

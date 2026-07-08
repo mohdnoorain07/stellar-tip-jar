@@ -1,6 +1,17 @@
 # Stellar Tip Jar
 
-Stellar Tip Jar is a beginner-friendly React dApp for sending Testnet XLM donations with Freighter. Users can connect a wallet, view their native XLM balance, choose a preset or custom donation amount, sign a Stellar payment transaction, and see the transaction hash after submission.
+**Stellar Tip Jar** is a beginner-friendly React + Vite dApp that lets users send Testnet XLM donations with the Freighter browser wallet. The app shows wallet balance, lets users choose a preset or custom donation amount, asks Freighter to sign the transaction, and then displays the transaction hash.
+
+## Table of Contents
+
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [How it Works](#how-it-works)
+- [Setup](#setup)
+- [Freighter and Testnet Setup](#freighter-and-testnet-setup)
+- [Fixed Donation Address](#fixed-donation-address)
+- [Deploy](#deploy)
+- [Notes for Beginners](#notes-for-beginners)
 
 ## Features
 
@@ -8,7 +19,7 @@ Stellar Tip Jar is a beginner-friendly React dApp for sending Testnet XLM donati
 - Freighter detection, permission request, wallet connection, and local disconnect.
 - Stellar Testnet only.
 - Native XLM balance lookup through Horizon Testnet.
-- Fixed donation recipient stored in `src/utils/stellar.js`.
+- Fixed donation recipient to prevent accidental wrong transfers.
 - Preset donation buttons for 1, 5, 10, and 20 XLM.
 - Custom donation amount input.
 - Freighter transaction signing and Horizon submission.
@@ -22,6 +33,7 @@ Stellar Tip Jar is a beginner-friendly React dApp for sending Testnet XLM donati
 stellar-tip-jar/
 ├── index.html
 ├── package.json
+├── vite.config.js
 ├── README.md
 └── src/
     ├── App.jsx
@@ -39,21 +51,16 @@ stellar-tip-jar/
         └── stellar.js
 ```
 
-## File Guide
+## How it Works
 
-- `package.json` exists to define the app metadata, npm scripts, and dependencies. It tells npm how to run Vite and which Stellar/Freighter packages the dApp needs.
-- `index.html` exists as the browser entry page. Vite injects the React app into the `#root` element.
-- `src/main.jsx` exists to start React. It imports global styles and renders `App`.
-- `src/App.jsx` exists as the main coordinator. It stores wallet, balance, loading, and transaction status state, then passes handlers and data to the reusable components.
-- `src/utils/stellar.js` exists to keep blockchain logic separate from UI. It detects Freighter, requests wallet access, loads balances, builds payment transactions, signs with Freighter, and submits to Stellar Testnet Horizon.
-- `src/components/Navbar.jsx` exists for top navigation and wallet context.
-- `src/components/Hero.jsx` exists for the first-screen introduction and visual identity.
-- `src/components/WalletCard.jsx` exists for Freighter connection, public key display, and disconnect state clearing.
-- `src/components/BalanceCard.jsx` exists for displaying and refreshing the connected wallet's Testnet XLM balance.
-- `src/components/DonationCard.jsx` exists for preset amounts, custom amount entry, fixed recipient display, and donation submission.
-- `src/components/TransactionStatus.jsx` exists for loading, success, error, and transaction hash feedback.
-- `src/components/Footer.jsx` exists for helpful Stellar and Freighter links.
-- `src/styles.css` exists for the responsive modern interface shared by every component.
+- `src/main.jsx` bootstraps the React app and renders `<App />`.
+- `src/App.jsx` manages connection state, balance fetching, donation logic, and component composition.
+- `src/utils/stellar.js` contains all Stellar/Freighter logic:
+  - Freighter detection and wallet access
+  - account balance lookup
+  - transaction creation and signing
+  - transaction submission to Stellar Testnet Horizon
+- UI components render the wallet card, balance card, donation controls, and transaction feedback.
 
 ## Setup
 
@@ -83,47 +90,36 @@ npm run preview
 
 ## Freighter and Testnet Setup
 
-1. Install the Freighter browser extension from `https://www.freighter.app/`.
+1. Install the Freighter browser extension: `https://www.freighter.app/`
 2. Create or import a Stellar Testnet wallet.
-3. Fund the wallet with Testnet XLM from the Stellar Laboratory Friendbot.
-4. Open the app and connect Freighter.
-5. Approve the site permission request.
+3. Fund the wallet with Testnet XLM from Stellar Laboratory Friendbot.
+4. Open the app at `http://localhost:5173`.
+5. Connect Freighter and approve the site permission request.
 6. Choose a donation amount and approve the Testnet transaction in Freighter.
 
-## Donation Wallet
+## Fixed Donation Address
 
-The fixed destination wallet is stored in:
+This dApp uses a fixed destination address so all donations go to the same intended Testnet wallet.
 
-```js
-src/utils/stellar.js
-```
+- The address is defined in `src/utils/stellar.js` as `DONATION_DESTINATION`.
+- A fixed recipient prevents accidental transfers to the wrong wallet.
+- It also makes the app safer and simpler for beginner users.
 
-Replace `DONATION_DESTINATION` with your own funded Stellar Testnet public key before publishing the app.
+To change it, replace the `DONATION_DESTINATION` constant in `src/utils/stellar.js` with your own funded Stellar Testnet public key.
 
-## GitHub Push Commands
-
-```bash
-git init
-git add .
-git commit -m "Build Stellar Tip Jar dApp"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/stellar-tip-jar.git
-git push -u origin main
-```
-
-## Deploy to Vercel
+## Deploy
 
 1. Push the project to GitHub.
-2. Open `https://vercel.com/` and import the repository.
+2. Import the repo into Vercel.
 3. Use the default Vite settings:
    - Framework Preset: `Vite`
    - Build Command: `npm run build`
    - Output Directory: `dist`
-4. Deploy the project.
+4. Deploy the app.
 
 ## Notes for Beginners
 
-- This app uses Stellar Testnet only, so it does not move real XLM.
-- Freighter signs transactions. The app never sees your secret key.
-- A Stellar account must keep a minimum reserve, so the app checks that at least 1 XLM remains after a donation.
-- If you see `Account not found`, fund your connected Testnet account first.
+- This app runs on Stellar Testnet only, so it does not move real XLM.
+- Freighter signs transactions locally, and the app never sees your secret key.
+- Stellar accounts require a minimum reserve, so the app keeps at least 1 XLM available after a donation.
+- If you see `Account not found`, your connected wallet is not funded on Testnet yet.

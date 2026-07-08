@@ -2,6 +2,7 @@ import {
   getAddress,
   isConnected,
   requestAccess,
+  setAllowed,
   signTransaction,
 } from '@stellar/freighter-api';
 import * as StellarSdk from '@stellar/stellar-sdk';
@@ -20,7 +21,10 @@ const server = new HorizonServer(HORIZON_URL);
 
 function readFreighterResult(result, valueKey) {
   if (typeof result === 'string' || typeof result === 'boolean') return result;
-  if (result?.error) throw new Error(result.error);
+  if (result?.error) {
+    const message = result.error.message || result.error.toString?.() || 'Freighter returned an error.';
+    throw new Error(message);
+  }
   return result?.[valueKey];
 }
 
@@ -46,7 +50,13 @@ export async function checkFreighterInstalled() {
 export async function requestWalletAccess() {
   try {
     const accessResult = await requestAccess();
-    const approvedAddress = readFreighterResult(accessResult, 'address');
+    let approvedAddress = readFreighterResult(accessResult, 'address');
+
+    if (!approvedAddress) {
+      await setAllowed();
+      const addressResult = await getAddress();
+      approvedAddress = readFreighterResult(addressResult, 'address');
+    }
 
     if (approvedAddress) return approvedAddress;
 
@@ -147,6 +157,7 @@ export async function sendDonation({
     const signResult = await signTransaction(transaction.toXDR(), {
       networkPassphrase: NETWORK_PASSPHRASE,
       address: sourcePublicKey,
+      accountToSign: sourcePublicKey,
     });
     const signedXdr = getSignedXdr(signResult);
     const signedTransaction = new StellarSdk.Transaction(signedXdr, NETWORK_PASSPHRASE);
