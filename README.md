@@ -1,5 +1,5 @@
-![Uploading Screenshot 2026-07-08 134308.png…]()
-<img width="689" height="470" alt="Screenshot 2026-07-08 182621" src="https://github.com/user-attachments/assets/e5224a70-155c-491c-988a-8ac5a14895ad" />
+ <img width="945" height="477" alt="Screenshot 2026-07-08 134424" src="https://github.com/user-attachments/assets/c0026338-3514-4aec-9ef5-42fe4c19f967" />
+
 # Stellar Tip Jar
 
 A beginner-friendly React + Vite dApp for sending Stellar Testnet XLM donations with the Freighter wallet.
@@ -11,6 +11,8 @@ The app lets users:
 - sign a transaction in Freighter
 - view the resulting transaction hash
 
+
+ <img width="945" height="477" alt="Screenshot 2026-07-08 134424" src="https://github.com/user-attachments/assets/c0026338-3514-4aec-9ef5-42fe4c19f967" />
 ---
 
 ## Table of Contents
@@ -40,6 +42,8 @@ The app lets users:
 - ✅ Automatic balance update after donation
 
 ---
+
+<img width="938" height="482" alt="Screenshot 2026-07-08 134308" src="https://github.com/user-attachments/assets/6d656e2a-2b03-4d65-a3db-865bc9c75abf" />
 
 ## Project Structure
 
@@ -78,6 +82,8 @@ stellar-tip-jar/
   - builds and signs payment transactions
   - submits transactions to Horizon Testnet
 - UI components display wallet info, donation controls, balance, and transaction status.
+
+<img width="947" height="475" alt="Screenshot 2026-07-08 134413" src="https://github.com/user-attachments/assets/bc6c6bfb-eada-41ec-a904-0c3cdced23ed" />
 
 ---
 
@@ -160,6 +166,8 @@ export const DONATION_DESTINATION = 'YOUR_TESTNET_PUBLIC_KEY_HERE';
    - Build Command: `npm run build`
    - Output Directory: `dist`
 4. Deploy the app.
+
+<img width="689" height="470" alt="Screenshot 2026-07-08 182621" src="https://github.com/user-attachments/assets/2f3b0d38-2bd8-4fea-8b4b-e12e3245b44f" />
 
 ---
 
