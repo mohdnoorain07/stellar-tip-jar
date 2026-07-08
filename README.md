@@ -1,4 +1,4 @@
- <img width="945" height="477" alt="Screenshot 2026-07-08 134424" src="https://github.com/user-attachments/assets/c0026338-3514-4aec-9ef5-42fe4c19f967" />
+
 
 # Stellar Tip Jar
 
