@@ -1,3 +1,5 @@
+![Uploading Screenshot 2026-07-08 134308.png…]()
+<img width="689" height="470" alt="Screenshot 2026-07-08 182621" src="https://github.com/user-attachments/assets/e5224a70-155c-491c-988a-8ac5a14895ad" />
 # Stellar Tip Jar
 
 A beginner-friendly React + Vite dApp for sending Stellar Testnet XLM donations with the Freighter wallet.
